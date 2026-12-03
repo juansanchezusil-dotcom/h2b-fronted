@@ -10,6 +10,7 @@ interface Turn {
   role: 'user' | 'assistant'
   text: string
   deriva?: boolean
+  lecciones?: { titulo: string; url: string }[]
 }
 
 const EJEMPLOS = ['¿Cómo sé si una oferta es real?', '¿Qué es el DS-160?', '¿Cuándo hago el seguimiento a una empresa?']
@@ -46,7 +47,7 @@ export default function AsistenteCard() {
       })
       const body = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(body.error || 'No pude responder esta vez. Intenta de nuevo.')
-      setTurns((prev) => [...prev, { role: 'assistant', text: body.respuesta, deriva: body.deriva === true }])
+      setTurns((prev) => [...prev, { role: 'assistant', text: body.respuesta, deriva: body.deriva === true, lecciones: body.lecciones }])
     } catch (err) {
       setError(errorMessage(err, 'No pude responder esta vez. Intenta de nuevo.'))
     } finally {
@@ -100,6 +101,11 @@ export default function AsistenteCard() {
                   }`}
                 >
                   {t.text}
+                  {t.lecciones?.map((l) => (
+                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="block mt-2 font-semibold underline">
+                      📚 Lección {l.titulo}
+                    </a>
+                  ))}
                   {t.deriva && (
                     <span className="block mt-2 font-semibold">
                       Esta duda conviene que la vea Juan.{' '}
