@@ -73,6 +73,24 @@ export async function enablePush(): Promise<PushState> {
   return 'on'
 }
 
+// Al cerrar sesión este dispositivo deja de recibir los avisos de la cuenta (equipos compartidos). Se llama antes de
+// signOut porque el backend necesita la sesión, y nunca retrasa la salida más de 3 segundos.
+export async function disablePushOnLogout(): Promise<void> {
+  const work = async () => {
+    // getRegistration y no .ready: .ready se queda esperando para siempre si no hay service worker
+    const reg = await navigator.serviceWorker?.getRegistration()
+    const sub = await reg?.pushManager?.getSubscription()
+    if (!sub) return
+    await aiFetch('/api/push', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ endpoint: sub.endpoint }),
+    }).catch(() => {})
+    await sub.unsubscribe()
+  }
+  await Promise.race([work().catch(() => {}), new Promise<void>((resolve) => setTimeout(resolve, 3000))])
+}
+
 export async function disablePush(): Promise<PushState> {
   const reg = await navigator.serviceWorker.ready
   const sub = await reg.pushManager.getSubscription()

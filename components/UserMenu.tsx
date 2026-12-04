@@ -8,6 +8,7 @@ import { useInstallState } from "@/components/InstallAppBanner";
 import { promptInstall } from "@/lib/pwa";
 import { PushMenuItem } from "@/components/PushNotifications";
 import { clearSessionData } from "@/lib/clearSessionData";
+import { disablePushOnLogout } from "@/lib/push";
 
 interface UserMenuProps {
   onEditProfile?: () => void;
@@ -51,6 +52,7 @@ export default function UserMenu({ onEditProfile }: UserMenuProps) {
   };
 
   const handleLogout = async () => {
+    await disablePushOnLogout();
     await supabase.auth.signOut();
     clearSessionData();
     window.location.href = "/";
