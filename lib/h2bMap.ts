@@ -3,6 +3,7 @@
 // prometen visa, patrocinio, entrevista ni empleo: describen dónde está la persona y qué sigue.
 
 import { FIRST_MILESTONE, goalFor, type Goal } from './goals'
+import { isFollowupDue, type FollowupItem } from './seguimiento'
 const DAY = 24 * 60 * 60 * 1000
 
 export type StageId = 'prepare' | 'search' | 'apply' | 'followup' | 'interview'
@@ -19,7 +20,7 @@ export interface MapInput {
     perfilCompletado: boolean
   }
   hasCv: boolean
-  crm: { status: string; createdAt: number }[]
+  crm: FollowupItem[]
   steps: { passport: boolean; ds160: boolean }
   // Casillas del plan que la persona marcó a mano (id del paso -> true). Solo cuentan los pasos que no se pueden medir.
   manualPlan?: Record<string, boolean>
@@ -137,8 +138,8 @@ export function buildMap(input: MapInput): H2BMapData {
   const seguimiento = count('seguimiento')
   const entrevistas = count('entrevista')
   const aceptadas = count('aceptado')
-  // Mismo criterio que "Tu prioridad": en seguimiento desde hace 7 días o más
-  const pendingFollowUps = crm.filter((i) => i.status === 'seguimiento' && (now - i.createdAt) / DAY >= 7).length
+  // Mismo criterio que "Tu prioridad": hoy toca escribirle a la empresa
+  const pendingFollowUps = crm.filter((i) => isFollowupDue(i, now)).length
 
   const prepared = profile.perfilCompletado && hasCv
 

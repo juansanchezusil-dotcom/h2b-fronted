@@ -36,7 +36,10 @@ export const PUESTOS: { group: string; options: Puesto[] }[] = [
   },
   {
     group: 'Otros',
-    options: [{ value: 'Conductor / Driver', label: 'Conductor / Driver', role: 'Driver' }],
+    options: [
+      { value: 'Almacén / Warehouse', label: 'Warehouse / Almacén', role: 'Warehouse Worker' },
+      { value: 'Conductor / Driver', label: 'Conductor / Driver', role: 'Driver' },
+    ],
   },
 ]
 

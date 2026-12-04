@@ -4,11 +4,19 @@ import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction, ReactNode } from 'react'
 import { Briefcase, Send, CheckCircle2, Plus, Trash2, MoveRight, XCircle, CheckCircle, Mail } from 'lucide-react'
 import EmptyState from '@/components/EmptyState'
+import { followupNotice, type FollowupTone } from '@/lib/seguimiento'
 import { CRM_COLUMNS, crmColumnOf, type CRMItem, type CrmColumn } from '@/lib/h2b'
 
 // Formulario oficial DS-160 (Departamento de Estado) y video guía de Juan Te Avisa
 const DS160_URL = 'https://ceac.state.gov/genniv/'
 const DS160_VIDEO_URL = 'https://youtu.be/-j3oN66-bzs'
+
+const FOLLOWUP_BADGES: Record<FollowupTone, string> = {
+  wait: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300',
+  first: 'bg-amber-100 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold',
+  second: 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300 font-bold',
+  done: 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300',
+}
 
 interface CrmTabProps {
   crmItems: CRMItem[]
@@ -349,23 +357,9 @@ export default function CrmTab({
           <div className="space-y-3 flex-1">
             {crmItems.filter(i => i.status === 'seguimiento').map(item => {
               const daysPassed = daysSinceApplied(item)
-              let trackingMessage = 'En seguimiento activo'
-              let badgeColor = 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300'
-              if (daysPassed >= 14) {
-                trackingMessage = '📧 Envía tu segundo correo de seguimiento'
-                badgeColor = 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300 font-bold'
-              } else if (daysPassed >= 7) {
-                trackingMessage = '✉️ Envía tu primer correo de seguimiento'
-                badgeColor = 'bg-amber-100 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold'
-              }
-              // Con el seguimiento ya enviado, el aviso cambia: ya no toca escribir, toca esperar
-              if (item.followup2At) {
-                trackingMessage = '✅ Segundo seguimiento enviado. Espera su respuesta'
-                badgeColor = 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
-              } else if (item.followup1At && daysPassed < 14) {
-                trackingMessage = '✅ Primer seguimiento enviado. El segundo toca el día 14'
-                badgeColor = 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
-              }
+              const notice = followupNotice(daysPassed, item.followup1At, item.followup2At)
+              const trackingMessage = notice.text
+              const badgeColor = FOLLOWUP_BADGES[notice.tone]
               const fmtDay = (t: number) => new Date(t).toLocaleDateString('es', { day: 'numeric', month: 'short' })
               return (
                 <div key={item.id} className="bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 rounded-xl p-3.5 shadow-2xs space-y-3">
@@ -413,7 +407,7 @@ export default function CrmTab({
             })}
             {crmItems.filter(i => i.status === 'seguimiento').length === 0 && (
               <p className="text-[11px] text-slate-500 dark:text-slate-400 italic p-3 text-center leading-relaxed">
-                A los 7 días de postular, la tarjeta pasa aquí sola y te avisamos por correo para que escribas a la empresa.
+                A los 5 días de postular, la tarjeta pasa aquí sola. El día 7 te avisamos por correo para que escribas a la empresa.
               </p>
             )}
           </div>

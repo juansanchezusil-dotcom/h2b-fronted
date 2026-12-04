@@ -44,6 +44,7 @@ import { useLastSeen } from '@/hooks/useLastSeen';
 // Cliente Supabase (instancia única para evitar duplicación de cliente)
 import { supabase } from '@/lib/supabaseClient'
 import { goalFor } from '@/lib/goals'
+import { isFollowupDue } from '@/lib/seguimiento'
 import { hasCvText, type CvSlot } from '@/lib/cvSlots'
 import {
   REPLY_LABELS, labelForStatus, crmKey,
@@ -1094,10 +1095,9 @@ interface NextAction {
   onClick: () => void
 }
 
-// Postulaciones en "seguimiento" con 7 días o más sin respuesta: van en Tu Prioridad y en la insignia de Mi CRM
-const pendingFollowUps = crmItems.filter(
-  (i) => i.status === 'seguimiento' && (now - i.createdAt) / (1000 * 60 * 60 * 24) >= 7
-).length
+// Postulaciones a las que hoy toca escribirles: van en Tu Prioridad y en la insignia de Mi CRM
+const crmForFollowup = crmItems.map((i) => ({ ...i, appliedAt: appliedAtById[i.id] }))
+const pendingFollowUps = crmForFollowup.filter((i) => isFollowupDue(i, now)).length
 
 const getNextAction = (): NextAction | null => {
   if (!onboardingUserId || crmLoading) return null
@@ -1611,7 +1611,7 @@ return (
     hasCv={hasCv}
     hasCvB={hasCvB}
     perfilCompletado={profileCompleted}
-    crmItems={crmItems.map((i) => ({ status: i.status, createdAt: i.createdAt }))}
+    crmItems={crmForFollowup}
     onEditProfile={() => setShowOnboarding(true)}
     onOpenCvBuilder={openCvBuilder}
     onNavigateToTab={(tab) => {
