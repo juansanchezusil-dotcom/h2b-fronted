@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { useBackToClose } from '@/hooks/useBackToClose';
 import { PUESTOS } from '@/lib/puestos';
+import { PAISES, normalizarPais } from '@/lib/paises';
 
 interface OnboardingModalProps {
   isOpen: boolean;
@@ -68,7 +69,7 @@ export default function OnboardingModal({ isOpen, userId, onComplete, onClose }:
           experiencia_industria_b: data.experiencia_industria_b || '',
           anos_experiencia: data.anos_experiencia || 0,
           nivel_ingles: data.nivel_ingles || '',
-          pais_origen: data.pais_origen || '',
+          pais_origen: normalizarPais(data.pais_origen),
           has_previous_h2b: data.has_previous_h2b ?? null,
         });
       }
@@ -294,14 +295,21 @@ export default function OnboardingModal({ isOpen, userId, onComplete, onClose }:
               <label htmlFor="onboarding-pais" className="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 País de Ciudadanía / Pasaporte:
               </label>
-              <input
+              <select
                 id="onboarding-pais"
-                type="text"
-                placeholder="Ej. México, Colombia, Guatemala, etc."
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-800 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-[#C89B3C] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/20 transition"
                 value={formData.pais_origen}
                 onChange={(e) => setFormData({ ...formData, pais_origen: e.target.value })}
-              />
+              >
+                <option value="" disabled>
+                  Elige tu país
+                </option>
+                {PAISES.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>

@@ -11,6 +11,7 @@ interface Acceso {
   origen: string | null
   created_at: string | null
   ultima_visita: string | null
+  pais: string | null
   bienvenida_estado: Entrega | null
   bienvenida_at: string | null
 }
@@ -240,6 +241,7 @@ export default function MembershipsPanel() {
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Ingresó: {fmtDia(a.created_at)} · Vence: {fmt(a.vence_el)}
                     </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">País: {a.pais || 'sin dato'}</p>
                     {a.bienvenida_estado && (
                       <p className={`text-xs font-semibold ${ENTREGA[a.bienvenida_estado].style}`}>
                         {ENTREGA[a.bienvenida_estado].label} · {fmtDia(a.bienvenida_at)}
