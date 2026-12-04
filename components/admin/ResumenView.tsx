@@ -3,6 +3,7 @@
 import { Radio } from 'lucide-react'
 import type { Insight, ResumenData } from '@/lib/adminPanel'
 import { useAdmin } from './AdminShell'
+import { IngresosCard } from './IngresosCard'
 import { DayBars, Empty, HBars, HowTo, KpiCard, Pill, Ring, SectionTitle, Skeleton, SmallSample, STATUS_LABEL, ago, card, subtle } from './ui'
 
 const NIVEL_TONE = { alto: 'bad', medio: 'warn', info: 'good' } as const
@@ -137,6 +138,8 @@ export function ResumenView({ data }: { data: ResumenData | null }) {
           <p className={`text-[11px] ${subtle} mt-2`}>Toca una etapa para filtrar todo el panel. Porcentaje frente a la etapa anterior.</p>
         </div>
       </div>
+
+      {data.cobros && <IngresosCard c={data.cobros} />}
 
       <div className={card}>
         <SectionTitle help="Tres reglas fijas calculadas con las cifras de arriba: por vencer sin avanzar, sin arrancar y cuellos de botella del Accelerator. Son hipótesis, no certezas.">

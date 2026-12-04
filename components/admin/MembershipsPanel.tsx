@@ -11,23 +11,36 @@ interface Acceso {
   origen: string | null
   created_at: string | null
   ultima_visita: string | null
+  bienvenida_estado: Entrega | null
+  bienvenida_at: string | null
+}
+
+type Entrega = 'enviado' | 'entregado' | 'rebotado' | 'spam' | 'fallido'
+
+const ENTREGA: Record<Entrega, { label: string; detalle: string; style: string }> = {
+  enviado: { label: 'Correo enviado', detalle: 'Esperando confirmación de entrega.', style: 'text-amber-700 dark:text-amber-400' },
+  entregado: { label: '✓ Correo entregado', detalle: 'Llegó a su correo. Si no lo ve, que revise spam o promociones.', style: 'text-emerald-700 dark:text-emerald-400' },
+  rebotado: { label: 'Correo rebotado', detalle: 'No llegó. Revisa que el correo esté bien escrito.', style: 'text-rose-600 dark:text-rose-400' },
+  spam: { label: 'Marcado como spam', detalle: 'Llegó, pero lo marcó como spam. Envía el link a mano.', style: 'text-rose-600 dark:text-rose-400' },
+  fallido: { label: 'Correo no enviado', detalle: 'El acceso está activo. Envía el link a mano.', style: 'text-rose-600 dark:text-rose-400' },
 }
 
 const fmt = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Sin vencimiento'
 
-type Tab = 'activos' | 'indefinidos' | 'vencidos' | 'revocados'
+type Tab = 'activos' | 'indefinidos' | 'vencidos' | 'revocados' | 'enviados'
 
 const vencido = (a: Acceso) => a.activo && !!a.vence_el && new Date(a.vence_el).getTime() < Date.now()
 const indefinido = (a: Acceso) => a.activo && !a.vence_el
 const enTab = (a: Acceso, k: Tab) =>
-  k === 'revocados' ? !a.activo : k === 'vencidos' ? vencido(a) : k === 'indefinidos' ? indefinido(a) : a.activo && !!a.vence_el && !vencido(a)
-const TAB_LABEL: Record<Tab, string> = { activos: 'Activos', indefinidos: 'Indefinidos', vencidos: 'Vencidos', revocados: 'Revocados' }
+  k === 'enviados' ? !!a.bienvenida_estado : k === 'revocados' ? !a.activo : k === 'vencidos' ? vencido(a) : k === 'indefinidos' ? indefinido(a) : a.activo && !!a.vence_el && !vencido(a)
+const TAB_LABEL: Record<Tab, string> = { activos: 'Activos', indefinidos: 'Indefinidos', vencidos: 'Vencidos', revocados: 'Revocados', enviados: 'Acceso enviado' }
 const EMPTY_TAB: Record<Tab, string> = {
   activos: 'Aún no hay miembros activos.',
   indefinidos: 'No hay accesos indefinidos.',
   vencidos: 'No hay accesos vencidos.',
   revocados: 'No hay accesos revocados.',
+  enviados: 'Aún no hay correos de acceso registrados.',
 }
 const fmtDia = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' }) : 'sin fecha')
 
@@ -51,8 +64,8 @@ export default function MembershipsPanel() {
   const [extra, setExtra] = useState<Record<string, string>>({})
   // Correo cuya revocación espera confirmación (segundo clic), en vez de un cuadro del navegador
   const [confirmingRevoke, setConfirmingRevoke] = useState<string | null>(null)
-  // Resultado del correo de bienvenida tras dar acceso
-  const [aviso, setAviso] = useState<string | null>(null)
+  // Correo cuya ventana emergente de bienvenida está abierta
+  const [popup, setPopup] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     setError(null)
@@ -71,6 +84,19 @@ export default function MembershipsPanel() {
     load()
   }, [load])
 
+  const popupEstado = popup ? accesos?.find((a) => a.email === popup)?.bienvenida_estado ?? null : null
+
+  // Mientras la ventana está abierta y no hay resultado, vuelve a consultar la entrega (hasta 1 minuto)
+  useEffect(() => {
+    if (!popup || popupEstado !== 'enviado') return
+    let intentos = 0
+    const id = setInterval(() => {
+      if (++intentos >= 12) clearInterval(id)
+      load()
+    }, 5000)
+    return () => clearInterval(id)
+  }, [popup, popupEstado, load])
+
   const send = async (method: 'POST' | 'DELETE' | 'PATCH', body: object) => {
     setBusy(true)
     setError(null)
@@ -86,13 +112,7 @@ export default function MembershipsPanel() {
       return false
     }
     await load()
-    if (data.correoBienvenida) {
-      setAviso(
-        data.correoBienvenida.sent
-          ? 'Correo de bienvenida con el link enviado.'
-          : `Acceso creado, pero el correo de bienvenida NO se envió (${data.correoBienvenida.reason || 'error'}). Envía el link a mano.`
-      )
-    }
+    if (data.correoBienvenida) setPopup((body as { email: string }).email.trim().toLowerCase())
     return true
   }
 
@@ -150,10 +170,23 @@ export default function MembershipsPanel() {
           </button>
         </form>
 
-        {aviso && !error && (
-          <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2">
-            {aviso}
-          </p>
+        {popup && popupEstado && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="entrega-titulo">
+            <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 text-center space-y-2">
+              <p id="entrega-titulo" className={`text-lg font-bold ${ENTREGA[popupEstado].style}`} aria-live="polite">
+                {ENTREGA[popupEstado].label}
+              </p>
+              <p className="text-sm font-semibold text-slate-800 dark:text-white break-all">{popup}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{ENTREGA[popupEstado].detalle}</p>
+              <button
+                autoFocus
+                onClick={() => setPopup(null)}
+                className="bg-[#0B4079] hover:bg-[#08305c] text-white font-bold text-sm px-5 py-2 rounded-xl"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
         )}
 
         {error && (
@@ -169,8 +202,8 @@ export default function MembershipsPanel() {
         )}
 
         {accesos && (
-          <div className="flex gap-2" role="tablist">
-            {(['activos', 'indefinidos', 'vencidos', 'revocados'] as const).map((k) => {
+          <div className="flex flex-wrap gap-2" role="tablist">
+            {(['activos', 'indefinidos', 'vencidos', 'revocados', 'enviados'] as const).map((k) => {
               const count = accesos.filter((a) => enTab(a, k)).length
               return (
                 <button
@@ -207,6 +240,11 @@ export default function MembershipsPanel() {
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Ingresó: {fmtDia(a.created_at)} · Vence: {fmt(a.vence_el)}
                     </p>
+                    {a.bienvenida_estado && (
+                      <p className={`text-xs font-semibold ${ENTREGA[a.bienvenida_estado].style}`}>
+                        {ENTREGA[a.bienvenida_estado].label} · {fmtDia(a.bienvenida_at)}
+                      </p>
+                    )}
                   </div>
                   {a.activo && (
                     <span

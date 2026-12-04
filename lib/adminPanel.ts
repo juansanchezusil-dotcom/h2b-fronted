@@ -37,10 +37,23 @@ interface Base {
   totalMiembros: number
   definiciones: { salud: string; ingreso: string }
 }
+interface Monto {
+  n: number
+  bruto: number
+  neto: number
+}
+export interface Cobros {
+  comision: { plan: string; pct: number; fijo: number }
+  mensual: Monto
+  semana: Monto & { mensuales: number; anuales: number }
+  proximos: (Monto & { mes: string })[]
+  miembros: { quien: string; correo: string; plan: 'mensual' | 'anual'; bruto: number; neto: number; alta: string | null; proximoCobro: string | null; nuevo: boolean }[]
+}
 export interface ResumenData extends Base {
   kpis: Kpi[]
   salud: { valor: number | null; n: number; desglose: { clave: string; puntos: number; max: number }[] }
   ingreso: { total: number; porPlan: { mensual: { n: number; usd: number }; anual: { n: number; usd: number } }; sinPlan: number; excluidos: number; cortesias: number }
+  cobros?: Cobros
   acciones: Insight[]
   insights: Insight[]
   embudo: EmbudoPaso[]
