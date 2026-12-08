@@ -5,7 +5,7 @@ import { Loader2, RefreshCw } from 'lucide-react'
 import { aiFetch } from '@/lib/aiFetch'
 import { errorMessage } from '@/lib/errors'
 import { useAdmin } from './AdminShell'
-import { Avatar, ESTADO_LABEL, ESTADO_TONE, Empty, Pill, subtle } from './ui'
+import { Avatar, ESTADO_LABEL, ESTADO_TONE, Empty, Pill, subtle, iniciales } from './ui'
 
 interface Fila {
   quien: string
@@ -86,10 +86,10 @@ export default function CorreosMiembros() {
         <ul className="divide-y divide-slate-100 dark:divide-slate-800">
           {filas.map((f, i) => (
             <li key={`${f.correo}-${i}`} className="py-3 flex items-start gap-3">
-              <Avatar label={f.quien.slice(0, 2)} />
+              <Avatar label={iniciales(f.quien)} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{mostrar ? f.quien : `Miembro ${f.quien}`}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{f.quien}</p>
                   <Pill tone={ESTADO_TONE[f.estado] || 'info'}>{ESTADO_LABEL[f.estado] || f.estado}</Pill>
                   <Pill tone={TONO[f.veredicto.tono]}>{TONO_TEXTO[f.veredicto.tono]}</Pill>
                 </div>

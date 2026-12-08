@@ -9,7 +9,7 @@ import { useAdmin } from './AdminShell'
 import { InsightList } from './ResumenView'
 import Collapsible from './Collapsible'
 import CorreosMiembros from './CorreosMiembros'
-import { Avatar, Empty, ESTADO_LABEL, ESTADO_TONE, HBars, Pill, SectionTitle, Skeleton, SmallSample, card, subtle } from './ui'
+import { Avatar, Empty, ESTADO_LABEL, ESTADO_TONE, HBars, Pill, SectionTitle, Skeleton, SmallSample, card, subtle, iniciales } from './ui'
 
 export function RadarView({ data }: { data: RadarData | null }) {
   const { filters, setFilter, mostrar } = useAdmin()
@@ -67,7 +67,7 @@ export function RadarView({ data }: { data: RadarData | null }) {
         </div>
 
         <div className={card}>
-          <SectionTitle help="Miembros con algo que hacer (renovación, sin arrancar, en riesgo, cuello de botella) a los que no se les ha escrito en los últimos 7 días. Los correos y nombres salen ocultos hasta que actives “Correos visibles”.">
+          <SectionTitle help="Miembros con algo que hacer (renovación, sin arrancar, en riesgo, cuello de botella) a los que no se les ha escrito en los últimos 7 días. Los correos salen ocultos y los nombres recortados hasta que actives “Correos visibles”.">
             A quién escribirle hoy
           </SectionTitle>
           {data.lista.length === 0 ? (
@@ -76,9 +76,9 @@ export function RadarView({ data }: { data: RadarData | null }) {
             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.lista.map((m, i) => (
                 <li key={i} className="py-2 flex items-center gap-3">
-                  <Avatar label={m.quien.slice(0, 2)} />
+                  <Avatar label={iniciales(m.quien)} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{mostrar ? m.quien : `Miembro ${m.quien}`}</p>
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{m.quien}</p>
                     <p className={`text-xs ${subtle} truncate`}>{m.motivo}</p>
                     {mostrar && <p className={`text-xs ${subtle} truncate`}>{m.correo}</p>}
                   </div>

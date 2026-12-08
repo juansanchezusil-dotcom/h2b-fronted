@@ -4,7 +4,7 @@ import type { MiembrosData } from '@/lib/adminPanel'
 import MembershipsPanel from './MembershipsPanel'
 import ClassOffersPanel from '@/components/ClassOffersPanel'
 import { useAdmin } from './AdminShell'
-import { Avatar, DayBars, Empty, ESTADO_LABEL, ESTADO_TONE, HBars, KpiCard, Pill, SectionTitle, Skeleton, SmallSample, STATUS_LABEL, card, subtle } from './ui'
+import { Avatar, DayBars, Empty, ESTADO_LABEL, ESTADO_TONE, HBars, KpiCard, Pill, SectionTitle, Skeleton, SmallSample, STATUS_LABEL, card, subtle, iniciales } from './ui'
 import Collapsible from './Collapsible'
 
 const REPLY_LABEL: Record<string, string> = { mas_datos: 'Piden más datos', entrevista: 'Entrevista', rechazo: 'Rechazo', otra: 'Otra' }
@@ -131,7 +131,7 @@ export function MiembrosView({ data }: { data: MiembrosData | null }) {
             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.vencimientos.map((v, i) => (
                 <li key={i} className="py-2 flex items-center gap-3">
-                  <Avatar label={v.quien.slice(0, 2)} />
+                  <Avatar label={iniciales(v.quien)} />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{v.quien}</p>
                     <p className={`text-xs ${subtle} truncate`}>{v.correo}</p>

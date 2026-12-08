@@ -33,6 +33,12 @@ export function HowTo({ text }: { text: string }) {
   )
 }
 
+// Iniciales para el círculo: "Ana Gómez" -> "AG"; un correo enmascarado usa su primera letra.
+export function iniciales(quien: string): string {
+  const partes = quien.replace(/@.*/, '').split(/[\s._*-]+/).filter(Boolean)
+  return (partes.slice(0, 2).map((p) => p[0]!.toUpperCase()).join('') || '?').slice(0, 2)
+}
+
 export function Avatar({ label }: { label: string }) {
   return (
     <span
