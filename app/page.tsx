@@ -545,8 +545,10 @@ useEffect(() => {
           : `*, sponsor:sponsor_companies(${sponsorColumns})`,
         { count: 'exact' }
       )
-      .order('begin_date', { ascending: false, nullsFirst: false })
-      .order('created_at', { ascending: false, nullsFirst: false });
+      // "Más recientes" = lo último que entró. begin_date es TEXTO ("31-Oct-2026"), así que
+      // ordenarlo da orden alfabético (por día) y mezclaba octubre con enero y diciembre.
+      .order('created_at', { ascending: false, nullsFirst: false })
+      .order('id', { ascending: false });
 
     if (onlyHiresAbroad) {
       query = query
