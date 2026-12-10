@@ -27,6 +27,8 @@ interface JobsTabProps {
   setSelectedJobSector: Dispatch<SetStateAction<string>>
   onlyHiresAbroad: boolean
   setOnlyHiresAbroad: Dispatch<SetStateAction<boolean>>
+  onlyNoExperience: boolean
+  setOnlyNoExperience: Dispatch<SetStateAction<boolean>>
   jobSortBy: 'recent' | 'match'
   setJobSortBy: Dispatch<SetStateAction<'recent' | 'match'>>
   sponsorFilter: { id: number; name: string } | null
@@ -60,6 +62,8 @@ export default function JobsTab({
   setSelectedJobSector,
   onlyHiresAbroad,
   setOnlyHiresAbroad,
+  onlyNoExperience,
+  setOnlyNoExperience,
   jobSortBy,
   setJobSortBy,
   sponsorFilter,
@@ -151,7 +155,7 @@ export default function JobsTab({
                 <button
                   onClick={() => {
                     setSelectedSeason('ALL'); setSelectedJobState('ALL'); setSelectedJobSector('ALL')
-                    setOnlyHiresAbroad(false); setSponsorFilter(null); setJobSortBy('recent'); setJobPage(1)
+                    setOnlyHiresAbroad(false); setOnlyNoExperience(false); setSponsorFilter(null); setJobSortBy('recent'); setJobPage(1)
                   }}
                   className="text-xs font-bold text-blue-700 dark:text-blue-400 min-h-11 px-2"
                 >
@@ -241,6 +245,23 @@ export default function JobsTab({
             <option value="all">Todas</option>
             <option value="abroad">🌎 Solo las que contratan desde el extranjero</option>
           </select>
+          <label
+            htmlFor="job-no-exp"
+            title="Ofertas donde la empresa declara que no pide experiencia. Las que no informan el dato no aparecen."
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 sm:ml-3 min-h-11 sm:min-h-0 cursor-pointer"
+          >
+            <input
+              id="job-no-exp"
+              type="checkbox"
+              checked={onlyNoExperience}
+              onChange={(e) => {
+                setOnlyNoExperience(e.target.checked)
+                setJobPage(1)
+              }}
+              className="h-4 w-4 accent-[#0B4079]"
+            />
+            Sin experiencia
+          </label>
           {jobSortBy === 'match' && !profileCompleted && (
             <span className="text-[11px] text-amber-700 dark:text-amber-400">Completa tu perfil para ver esto ordenado de verdad.</span>
           )}
@@ -286,6 +307,7 @@ export default function JobsTab({
               setSelectedJobState('ALL')
               setSelectedJobSector('ALL')
               setOnlyHiresAbroad(false)
+              setOnlyNoExperience(false)
               setSponsorFilter(null)
               setJobPage(1)
             },

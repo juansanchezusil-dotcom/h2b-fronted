@@ -228,6 +228,8 @@ export default function Home() {
   // vacantes (por ejemplo, la que se abre desde Empresas). La persona filtra si quiere.
   const [selectedSeason, setSelectedSeason] = useState('ALL')
   const [onlyHiresAbroad, setOnlyHiresAbroad] = useState(false)
+  // Solo ofertas que declaran 0 meses de experiencia (campo del DOL); las que no informan el dato quedan fuera
+  const [onlyNoExperience, setOnlyNoExperience] = useState(false)
   const [jobSortBy, setJobSortBy] = useState<'recent' | 'match'>('recent')
 
   const [companySearch, setCompanySearch] = useState('')
@@ -556,6 +558,10 @@ useEffect(() => {
         .eq('sponsor.consular_processed', 'Yes')
     }
 
+    if (onlyNoExperience) {
+      query = query.eq('min_experience_months', 0)
+    }
+
     if (sponsorFilter) {
       query = query.eq('sponsor_company_id', sponsorFilter.id)
     }
@@ -633,7 +639,7 @@ useEffect(() => {
   }, 300)
 
   return () => clearTimeout(timer)
-}, [jobSearch, selectedJobState, selectedJobSector, selectedSeason, onlyHiresAbroad, sponsorFilter, jobPage])
+}, [jobSearch, selectedJobState, selectedJobSector, selectedSeason, onlyHiresAbroad, onlyNoExperience, sponsorFilter, jobPage])
 
 // Orden dentro de la página ya cargada: "match" pone primero lo más compatible
 // con tu perfil (requiere haber completado el perfil, si no todas quedan en 0).
@@ -947,6 +953,7 @@ const viewJobsFor = (sponsorId: number, employerName: string) => {
   setSelectedJobState('ALL')
   setSelectedJobSector('ALL')
   setOnlyHiresAbroad(false)
+  setOnlyNoExperience(false)
   setSponsorFilter({ id: sponsorId, name: employerName })
   setJobPage(1)
   setActiveTab('jobs')
@@ -1176,7 +1183,7 @@ const getNextAction = (): NextAction | null => {
 
 const nextAction = getNextAction()
 const activeJobFilters =
-  [selectedSeason !== 'ALL', selectedJobState !== 'ALL', selectedJobSector !== 'ALL', onlyHiresAbroad, jobSortBy !== 'recent'].filter(Boolean).length
+  [selectedSeason !== 'ALL', selectedJobState !== 'ALL', selectedJobSector !== 'ALL', onlyHiresAbroad, onlyNoExperience, jobSortBy !== 'recent'].filter(Boolean).length
 // Para la etiqueta "temporada actual" del filtro de Ofertas (ver nota junto a selectedSeason)
 const isSummerNow = (() => { const m = new Date().getMonth(); return !(m >= 3 && m <= 8) })()
 
@@ -1509,6 +1516,8 @@ return (
           setSelectedJobSector={setSelectedJobSector}
           onlyHiresAbroad={onlyHiresAbroad}
           setOnlyHiresAbroad={setOnlyHiresAbroad}
+          onlyNoExperience={onlyNoExperience}
+          setOnlyNoExperience={setOnlyNoExperience}
           jobSortBy={jobSortBy}
           setJobSortBy={setJobSortBy}
           sponsorFilter={sponsorFilter}

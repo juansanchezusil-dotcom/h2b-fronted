@@ -5,7 +5,6 @@
 import { FIRST_MILESTONE, goalFor, type Goal } from './goals'
 import { isFollowupDue, type FollowupItem } from './seguimiento'
 import { semanaActual, semanaFechas } from './reto'
-const DAY = 24 * 60 * 60 * 1000
 
 export type StageId = 'prepare' | 'search' | 'apply' | 'followup' | 'interview'
 export type RouteCode = '' | 'A' | 'B' | 'C'
