@@ -27,6 +27,8 @@ export interface BuiltCv {
   languages: string[];
   availability: string;
   sectionTitle: string;
+  // CV funcional (ruta C): la formación va antes de la experiencia práctica
+  functional?: boolean;
 }
 
 // Datos de contacto que la carta muestra en su banda superior
@@ -171,6 +173,14 @@ export async function buildCvDocx(cv: BuiltCv): Promise<Blob> {
     );
   }
 
+  const education = [...cv.education, ...cv.certifications];
+  const pushEducation = () => {
+    if (education.length) {
+      children.push(sectionTitle(cv.certifications.length ? 'EDUCATION & CERTIFICATIONS' : 'EDUCATION'), ...education.map(body));
+    }
+  };
+  if (cv.functional) pushEducation();
+
   const experiences = cv.experiences.filter((e) => e.heading && (e.bullets.length > 0 || e.dates));
   if (experiences.length) {
     children.push(sectionTitle(cv.sectionTitle));
@@ -201,10 +211,7 @@ export async function buildCvDocx(cv: BuiltCv): Promise<Blob> {
     });
   }
 
-  const education = [...cv.education, ...cv.certifications];
-  if (education.length) {
-    children.push(sectionTitle(cv.certifications.length ? 'EDUCATION & CERTIFICATIONS' : 'EDUCATION'), ...education.map(body));
-  }
+  if (!cv.functional) pushEducation();
 
   if (cv.languages.length) {
     children.push(sectionTitle('LANGUAGES'), body(cv.languages.join('   •   ')));

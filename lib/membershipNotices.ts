@@ -7,10 +7,14 @@ export const COMMITMENT_DAYS = 30
 export { COMMITMENT_FLOOR as COMMITMENT_GOAL } from './goals'
 export const RENEWAL_NOTICE_DAYS = 7
 
+import { retoInicioMs } from './reto'
+
 const DAY = 24 * 60 * 60 * 1000
 
 export interface Notices {
-  dia: number | null // día del Compromiso (1 a 30), null si no hay fecha de alta
+  dia: number | null // día del Compromiso (1 a 30), null si el Reto aún no empieza
+  antes: boolean // el Reto todavía no empieza: falta su perfil o su CV de la Ruta A
+  inicio: number | null // cuándo empezó su Reto, en milisegundos
   postulaciones: number // empresas distintas que entraron al proceso en los últimos 30 días
   venceEn: number | null // días para que venza el acceso (negativo si ya venció)
   venceFecha: string | null
@@ -27,7 +31,9 @@ export interface EventoPostulacion {
 export function computeNotices(
   acceso: { created_at: string | null; vence_el: string | null } | null,
   eventos: EventoPostulacion[],
-  now: number
+  now: number,
+  // profiles.reto_inicio_el: la base lo fija al terminar el perfil y el CV de la Ruta A
+  retoInicioIso: string | null = null
 ): Notices {
   const windowStart = now - COMMITMENT_DAYS * DAY
 
@@ -39,12 +45,15 @@ export function computeNotices(
     if (e.to_status !== 'guardadas' && (e.from_status === null || e.from_status === 'guardadas')) empresas.add(e.company_name)
   }
 
-  const alta = acceso?.created_at ? new Date(acceso.created_at).getTime() : null
+  const inicio = retoInicioMs(retoInicioIso)
   const vence = acceso?.vence_el ? new Date(acceso.vence_el).getTime() : null
   const venceEn = vence === null ? null : Math.ceil((vence - now) / DAY)
 
   return {
-    dia: alta === null ? null : Math.min(Math.floor((now - alta) / DAY) + 1, COMMITMENT_DAYS),
+    // El Reto cuenta desde que terminó su perfil y su CV de la Ruta A; antes de eso no hay día
+    dia: inicio === null ? null : Math.min(Math.max(0, Math.floor((now - inicio) / DAY)) + 1, COMMITMENT_DAYS),
+    antes: inicio === null,
+    inicio,
     postulaciones: empresas.size,
     venceEn,
     venceFecha: vence === null ? null : new Date(vence).toLocaleDateString('es', { day: 'numeric', month: 'long' }),

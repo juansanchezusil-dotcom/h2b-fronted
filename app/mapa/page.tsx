@@ -211,6 +211,8 @@ export default function MapaPublico() {
         crm: [],
         steps: { passport: a.passport === 'si', ds160: false },
         manualPlan: plan,
+        // Sin cuenta, el plan empieza hoy si ya tiene su CV; si no, empieza cuando lo haga
+        retoInicio: a.hasCv === 'si' && a.role ? openedAt : null,
         dia: null,
         applied30: 0,
         now: openedAt,
@@ -503,13 +505,18 @@ export default function MapaPublico() {
             {full && (
 <section className={`${card} space-y-3`}>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Tu plan de 3 semanas</h2>
+              {map.reto.antes && (
+                <p role="status" className="rounded-lg border border-[#C89B3C]/40 bg-[#C89B3C]/10 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  Tu Reto de 30 días empieza cuando termines tu perfil y tu CV en inglés. Hazlos primero y sigue con la semana 1.
+                </p>
+              )}
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {`Tu primera meta: mínimo 10 empresas distintas, ya verificadas. Para ${map.goal.label} puedes ir por más: unas ${map.goal.perWeek} por semana. Marca cada paso cuando lo termines.`}
               </p>
               <div className="space-y-3">
                 {map.plan.map((w) => (
                   <div key={w.week} className={`rounded-xl border p-3 ${w.current ? 'border-[#C89B3C]' : 'border-slate-200 dark:border-slate-800'}`}>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">{`Semana ${w.week}: ${w.title}`}</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white">{`Semana ${w.week}${w.dates ? ` · ${w.dates}` : ''}: ${w.title}`}</p>
                     <ul className="mt-2 space-y-2">
                       {w.items.map((it) => (
                         <li key={it.id} className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300">

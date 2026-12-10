@@ -145,6 +145,15 @@ export async function buildCvPdf(cv: BuiltCv): Promise<Blob> {
     }
   }
 
+  const education = [...cv.education, ...cv.certifications]
+  const pushEducation = () => {
+    if (!education.length) return
+    section(cv.certifications.length ? 'EDUCATION & CERTIFICATIONS' : 'EDUCATION')
+    education.forEach((t) => c.paragraph(t, { after: 0.5 }))
+  }
+  // CV funcional (ruta C): la formación va antes de la experiencia práctica
+  if (cv.functional) pushEducation()
+
   const experiences = cv.experiences.filter((e) => e.heading && (e.bullets.length > 0 || e.dates))
   // Alto que ocupa un trabajo completo (cargo, subtítulo y viñetas): así nunca se parte entre dos páginas
   const experienceHeight = (e: (typeof experiences)[number]) => {
@@ -197,11 +206,7 @@ export async function buildCvPdf(cv: BuiltCv): Promise<Blob> {
     })
   }
 
-  const education = [...cv.education, ...cv.certifications]
-  if (education.length) {
-    section(cv.certifications.length ? 'EDUCATION & CERTIFICATIONS' : 'EDUCATION')
-    education.forEach((t) => c.paragraph(t, { after: 0.5 }))
-  }
+  if (!cv.functional) pushEducation()
 
   if (cv.languages.length) {
     section('LANGUAGES')

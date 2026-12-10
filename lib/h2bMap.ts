@@ -4,6 +4,7 @@
 
 import { FIRST_MILESTONE, goalFor, type Goal } from './goals'
 import { isFollowupDue, type FollowupItem } from './seguimiento'
+import { semanaActual, semanaFechas } from './reto'
 const DAY = 24 * 60 * 60 * 1000
 
 export type StageId = 'prepare' | 'search' | 'apply' | 'followup' | 'interview'
@@ -26,6 +27,11 @@ export interface MapInput {
   manualPlan?: Record<string, boolean>
   // Si ya tiene su carta de presentación guardada. Sin este dato (página pública) la casilla la marca la persona.
   hasCoverLetter?: boolean
+  // Si tiene una segunda ruta (puesto B) y si ya hizo su CV. Sin estos datos (página pública) no se pide el CV de la Ruta B.
+  hasRouteB?: boolean
+  hasCvB?: boolean
+  // Cuándo empezó su Reto de 30 días (al terminar su perfil y su CV de la Ruta A). null: aún no empieza.
+  retoInicio?: number | null
   // Del Compromiso de PRO (hook de avisos): día N de 30 y empresas distintas postuladas en 30 días
   dia: number | null
   applied30: number
@@ -57,6 +63,7 @@ export interface PlanItem {
 export interface PlanWeek {
   week: number
   title: string
+  dates: string // "1–7 ene"
   current: boolean
   items: PlanItem[]
 }
@@ -69,6 +76,8 @@ export interface H2BMapData {
   englishNote: string | null
   nextSteps: NextStep[]
   plan: PlanWeek[]
+  // El plan empieza cuando termina su perfil y su CV de la Ruta A; antes de eso es preparación
+  reto: { antes: boolean }
   goal: Goal
   stats: { guardadas: number; postuladas: number; seguimiento: number; entrevistas: number; aceptadas: number }
   progress: { done: number; total: number }
@@ -243,36 +252,40 @@ export function buildMap(input: MapInput): H2BMapData {
   // Solo queda a mano lo que no se puede medir, y únicamente cuando no hay datos (página pública).
   const answered = entrevistas + aceptadas + count('rechazada')
   const followedUp = count('seguimiento') + count('no_respondido') + answered
+  // El Reto empieza al terminar el perfil y el CV de la Ruta A, así que esos dos pasos no están en las semanas
   const weeks: { week: number; title: string; items: PlanItem[] }[] = [
     {
       week: 1,
-      title: 'Conoce tu perfil y tu CV',
+      title: 'Completa y busca',
       items: [
-        item('w1a', 'Perfil completo: puesto, industria e inglés (sin limitarte a unos pocos estados)', profile.perfilCompletado),
-        item('w1b', 'CV en inglés, formato americano y una sola hoja', hasCv),
+        ...(input.hasRouteB ? [item('w1d', 'CV en inglés de tu Ruta B (puesto secundario)', !!input.hasCvB)] : []),
         item('w1c', 'Carta de presentación lista', input.hasCoverLetter),
-      ],
-    },
-    {
-      week: 2,
-      title: 'Busca, verifica y guarda',
-      items: [
-        item('w2a', 'Guardar 5 ofertas de tu rubro', crm.length >= 5),
+        item('w2a', 'Guardar 5 ofertas verificadas de tu rubro', crm.length >= 5),
         item('w2b', 'Guardar 10 ofertas para poder elegir las mejores', crm.length >= 10),
       ],
     },
     {
-      week: 3,
-      title: 'Postula y da seguimiento',
+      week: 2,
+      title: 'Postula',
       items: [
+        item('w2c', 'Postular a 5 empresas distintas', input.applied30 >= 5),
         item('w3a', 'Postular a mínimo 10 empresas distintas', input.applied30 >= MAP_GOAL),
+      ],
+    },
+    {
+      week: 3,
+      title: 'Seguimiento y ritmo',
+      items: [
         item('w3b', 'Tener postulaciones en seguimiento (7-14-21)', followedUp > 0),
         item('w3c', 'Recibir al menos una respuesta de una empresa', answered > 0),
+        item('w3d', 'Llegar a 20 empresas distintas (la mitad del Reto)', input.applied30 >= 20),
       ],
     },
   ]
-  const firstOpen = weeks.findIndex((w) => !w.items.every((i) => i.done))
-  const plan: PlanWeek[] = weeks.map((w, i) => ({ ...w, current: i === (firstOpen === -1 ? weeks.length - 1 : firstOpen) }))
+  // Las semanas siguen el calendario del Reto: la actual es la que toca hoy; sin inicio (falta perfil o CV) ninguna lo es
+  const inicio = input.retoInicio ?? null
+  const semana = semanaActual(now, inicio)
+  const plan: PlanWeek[] = weeks.map((w) => ({ ...w, dates: inicio === null ? '' : semanaFechas(inicio, w.week), current: w.week === semana }))
 
   // Progreso general: los mismos 5 elementos del panel anterior (perfil, CV, pasaporte, 5 ofertas y DS-160)
   const checks = [profile.perfilCompletado, hasCv, steps.passport, crm.length >= 5, steps.ds160]
@@ -284,6 +297,7 @@ export function buildMap(input: MapInput): H2BMapData {
     englishNote,
     nextSteps,
     plan,
+    reto: { antes: semana === 0 },
     goal,
     stats: { guardadas, postuladas: applied, seguimiento, entrevistas, aceptadas },
     progress: { done: checks.filter(Boolean).length, total: checks.length },

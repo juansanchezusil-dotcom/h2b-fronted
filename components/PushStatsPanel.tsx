@@ -11,7 +11,7 @@ interface PushStats {
   porTipo: { tipo: string; enviados: number; abiertos: number; tasa: number | null }[]
 }
 
-const LABEL: Record<string, string> = { ofertas: 'Ofertas nuevas del puesto', seguimientos: 'Seguimientos pendientes' }
+const LABEL: Record<string, string> = { ofertas: 'Ofertas nuevas del puesto', seguimientos: 'Seguimientos pendientes', reto: 'Aviso semanal del Reto' }
 
 // Avisos push de los últimos 30 días: quién los tiene activos, cuántos se enviaron y cuántos se abrieron
 export default function PushStatsPanel() {

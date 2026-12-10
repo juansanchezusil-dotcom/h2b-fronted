@@ -21,7 +21,7 @@ interface Miembro {
   porVencer: boolean
   pasos?: { passport: boolean; ds160: boolean }
   prioridadRenovacion: boolean
-  compromiso: { dia: number | null; llegoAlDia30: boolean; califica: boolean | null; faltan: string[] }
+  compromiso: { dia: number | null; antes?: boolean; llegoAlDia30: boolean; califica: boolean | null; faltan: string[] }
   acelerador: { candidato: boolean; motivos: string[] }
   casoExito: boolean
   insigniaPendiente?: boolean
@@ -83,7 +83,7 @@ function vence(m: Miembro) {
 
 function compromiso(m: Miembro, commitmentDays: number) {
   const c = m.compromiso
-  if (!c.llegoAlDia30) return c.dia === null ? '—' : `Día ${c.dia} de ${commitmentDays}`
+  if (!c.llegoAlDia30) return c.antes ? 'Aún sin perfil o CV' : c.dia === null ? '—' : `Día ${c.dia} de ${commitmentDays}`
   return c.califica ? 'Completó el reto' : `Aún le falta: ${c.faltan.join(', ')}`
 }
 
