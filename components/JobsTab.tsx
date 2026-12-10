@@ -8,7 +8,7 @@ import Pagination from '@/components/Pagination'
 import CopyDutiesButton from '@/components/CopyDutiesButton'
 import { jobDutiesOf } from '@/lib/jobDuties'
 import SponsorHistory from '@/components/SponsorHistory'
-import { US_STATES, sourceInfo, splitWage, crmKey, type Job, type CRMItem } from '@/lib/h2b'
+import { US_STATES, sourceInfo, splitWage, experienceLabel, crmKey, type Job, type CRMItem } from '@/lib/h2b'
 
 interface JobsTabProps {
   filteredJobs: Job[]
@@ -357,6 +357,22 @@ export default function JobsTab({
                     </span>
                   )}
                 </div>
+
+                {(() => {
+                  const exp = experienceLabel(job.min_experience_months)
+                  if (!exp) return null
+                  return (
+                    <span
+                      className={`inline-block w-fit font-bold text-xs sm:text-[10px] px-2 py-0.5 rounded border ${
+                        exp.none
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30'
+                          : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30'
+                      }`}
+                    >
+                      {exp.none ? exp.text : `Pide ${exp.text}`}
+                    </span>
+                  )
+                })()}
 
                 {(() => {
                   const match = job.id != null ? matchScores[String(job.id)] : undefined

@@ -59,6 +59,19 @@ export const US_STATES = [
   { code: 'VI', name: 'Virgin Islands' },
 ]
 
+// Experiencia que pide la oferta, para la tarjeta y el detalle. null si la fuente no lo informa
+// (no se muestra nada: no se dice "sin experiencia" cuando no se sabe).
+export function experienceLabel(months: number | null | undefined): { text: string; none: boolean } | null {
+  if (months === null || months === undefined || !Number.isFinite(months) || months < 0) return null
+  if (months === 0) return { text: 'Sin experiencia', none: true }
+  const years = months / 12
+  const text =
+    months % 12 === 0
+      ? `${years} ${years === 1 ? 'año' : 'años'} de experiencia`
+      : `${months} ${months === 1 ? 'mes' : 'meses'} de experiencia`
+  return { text, none: false }
+}
+
 // Interfaces ajustadas a la BBDD real
 export interface Job {
   id?: string | number
@@ -72,6 +85,8 @@ export interface Job {
   begin_date?: string
   end_date?: string
   workers_requested?: number
+  // Meses de experiencia que pide la oferta (0 = no pide); null/ausente = la fuente no lo informa
+  min_experience_months?: number | null
   email_to_apply?: string
   industry?: string
   phone_number?: string

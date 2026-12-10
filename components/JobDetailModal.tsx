@@ -2,7 +2,7 @@
 
 import { Plus, X, Check } from 'lucide-react'
 import SponsorHistory from '@/components/SponsorHistory'
-import { labelForStatus, crmKey, type Job, type CRMItem, type ApplyFlowJob } from '@/lib/h2b'
+import { labelForStatus, experienceLabel, crmKey, type Job, type CRMItem, type ApplyFlowJob } from '@/lib/h2b'
 import { mailtoHref } from '@/lib/mailto'
 import CopyDutiesButton from '@/components/CopyDutiesButton'
 import { jobDutiesOf } from '@/lib/jobDuties'
@@ -108,6 +108,11 @@ export default function JobDetailModal({
           <p className="text-[11px] text-slate-700 dark:text-slate-300">
             <strong>Number of Workers Requested:</strong> {selectedJob.workers_requested || selectedJob.workers_needed || selectedJob.vacantes || "N/A"}
           </p>
+          {experienceLabel(selectedJob.min_experience_months) && (
+            <p className="text-[11px] text-slate-700 dark:text-slate-300">
+              <strong>Experiencia requerida:</strong> {experienceLabel(selectedJob.min_experience_months)?.none ? 'No pide experiencia' : experienceLabel(selectedJob.min_experience_months)?.text}
+            </p>
+          )}
 
           <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700 mt-2">
             <div className="flex items-center justify-between gap-2">
