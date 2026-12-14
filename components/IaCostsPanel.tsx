@@ -11,10 +11,7 @@ interface IaCostos {
   avgCostPerCallUsd: number
   byModel: Record<string, { calls: number; inputTokens: number; outputTokens: number; costUsd: number }>
   rows: { day: string; model: string; calls: number; costUsd: number }[]
-  externalBySource?: Record<string, { calls: number; costUsd: number }>
 }
-
-const SOURCE_LABELS: Record<string, string> = { 'setter-crm': 'Setter (CRM)' }
 
 const usd = (n: number) => `$${n < 1 ? n.toFixed(3) : n.toFixed(2)}`
 const card = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4'
@@ -47,12 +44,6 @@ export default function IaCostsPanel() {
     )
   }
 
-  const external = Object.entries(data.externalBySource ?? {})
-  const externalCost = external.reduce((sum, [, e]) => sum + e.costUsd, 0)
-  const externalCalls = external.reduce((sum, [, e]) => sum + e.calls, 0)
-  const totalCost = data.totalCostUsd + externalCost
-  const totalCalls = data.totalCalls + externalCalls
-
   return (
     <div className="space-y-4">
       <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -60,15 +51,15 @@ export default function IaCostsPanel() {
       </p>
       <div className="grid grid-cols-3 gap-3">
         <div className={card}>
-          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{usd(totalCost)}</p>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{usd(data.totalCostUsd)}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">Total estimado</p>
         </div>
         <div className={card}>
-          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{totalCalls}</p>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{data.totalCalls}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">Llamadas</p>
         </div>
         <div className={card}>
-          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{usd(totalCalls ? totalCost / totalCalls : 0)}</p>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{usd(data.avgCostPerCallUsd)}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400">Promedio por llamada</p>
         </div>
       </div>
@@ -94,16 +85,7 @@ export default function IaCostsPanel() {
                 <td className="py-1.5 text-right font-bold">{usd(m.costUsd)}</td>
               </tr>
             ))}
-            {external.map(([source, e]) => (
-              <tr key={source} className="border-t border-slate-100 dark:border-slate-800">
-                <td className="py-1.5 font-semibold">{SOURCE_LABELS[source] ?? source}</td>
-                <td className="py-1.5 text-right">{e.calls}</td>
-                <td className="py-1.5 text-right text-slate-400">—</td>
-                <td className="py-1.5 text-right text-slate-400">—</td>
-                <td className="py-1.5 text-right font-bold">{usd(e.costUsd)}</td>
-              </tr>
-            ))}
-            {Object.keys(data.byModel).length === 0 && external.length === 0 && (
+            {Object.keys(data.byModel).length === 0 && (
               <tr>
                 <td colSpan={5} className="py-3 text-slate-500 dark:text-slate-400">
                   Aún no hay llamadas registradas.
