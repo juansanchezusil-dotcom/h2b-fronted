@@ -14,6 +14,7 @@ interface Acceso {
   pais: string | null
   bienvenida_estado: Entrega | null
   bienvenida_at: string | null
+  precio_anual: number | string | null
 }
 
 type Entrega = 'enviado' | 'entregado' | 'rebotado' | 'spam' | 'fallido'
@@ -266,6 +267,19 @@ export default function MembershipsPanel() {
                     </span>
                   )}
                   <span className={`text-[11px] font-bold px-2 py-1 rounded-full ${st.style}`}>{st.label}</span>
+                  {a.origen !== 'prueba' && a.origen !== 'cortesia' && (
+                    <select
+                      value={a.precio_anual == null ? '' : String(Number(a.precio_anual))}
+                      onChange={(e) => send('PATCH', { email: a.email, precioAnual: e.target.value === '' ? null : Number(e.target.value) })}
+                      disabled={busy}
+                      title="Precio anual que pagó. Automático = el panel lo deduce por los días de acceso."
+                      className="text-xs font-semibold bg-transparent text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-lg px-1.5 py-1 disabled:opacity-50"
+                    >
+                      <option value="">Plan: automático</option>
+                      <option value="259">Anual $259</option>
+                      <option value="297">Anual $297</option>
+                    </select>
+                  )}
                   {a.origen !== 'prueba' && (
                     <button
                       onClick={() => send('PATCH', { email: a.email, cortesia: a.origen !== 'cortesia' })}
