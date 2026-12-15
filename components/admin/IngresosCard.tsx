@@ -32,6 +32,37 @@ export function IngresosCard({ c }: { c: Cobros }) {
         </div>
       </div>
 
+      {c.skool && (
+        <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <p className={label}>Pagos de Skool a tu banco (estimado)</p>
+          <div className="mt-1 grid sm:grid-cols-2 gap-3">
+            <div>
+              <p className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">{money(c.skool.retenido)}</p>
+              <p className={`text-xs ${subtle}`}>Saldo en Skool, aún sin pagar al banco</p>
+            </div>
+            <div>
+              {c.skool.calendario.length === 0 ? (
+                <p className={`text-xs ${subtle}`}>No hay pagos pendientes.</p>
+              ) : (
+                <ul className="space-y-0.5">
+                  {c.skool.calendario.map((p) => (
+                    <li key={p.fecha} className="text-sm text-slate-800 dark:text-slate-100">
+                      <span className="font-semibold tabular-nums">{money(p.neto)}</span>{' '}
+                      <span className={`text-xs ${subtle}`}>
+                        el {dia(`${p.fecha}T12:00:00-05:00`)} · {p.n} {p.n === 1 ? 'cobro' : 'cobros'}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+          <p className={`mt-2 text-[11px] ${subtle}`}>
+            Cálculo del panel: Skool paga cada cobro unos {c.skool.retencionDias} días después, ya sin comisión. La fecha exacta y el saldo real están en Skool, en Payouts.
+          </p>
+        </div>
+      )}
+
       <p className={`${label} mt-4`}>Cobros recurrentes de los próximos 3 meses</p>
       <ul className="mt-1 grid sm:grid-cols-3 gap-3">
         {c.proximos.map((p) => (

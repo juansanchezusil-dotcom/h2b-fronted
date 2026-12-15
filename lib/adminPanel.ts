@@ -44,6 +44,7 @@ interface Monto {
 }
 export interface Cobros {
   comision: { plan: string; pct: number; fijo: number }
+  skool?: { retencionDias: number; retenido: number; calendario: { fecha: string; n: number; neto: number }[] }
   mensual: Monto
   semana: Monto & { mensuales: number; anuales: number }
   proximos: (Monto & { mes: string })[]
