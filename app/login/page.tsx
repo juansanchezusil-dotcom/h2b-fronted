@@ -121,7 +121,7 @@ export default function LoginPage() {
           Continuar con Google
         </button>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
+        <div className="my-5 flex items-center gap-3 text-xs text-gray-600">
           <span className="h-px flex-1 bg-gray-200" />
           o con tu correo (Hotmail, Outlook, iCloud, Yahoo…)
           <span className="h-px flex-1 bg-gray-200" />

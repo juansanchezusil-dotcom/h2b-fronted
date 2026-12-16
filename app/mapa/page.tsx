@@ -300,7 +300,7 @@ export default function MapaPublico() {
                   onChange={(e) => setA({ ...a, role: e.target.value })}
                   placeholder="O escribe tu puesto"
                   aria-label="Puesto o industria"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
                 />
               </div>
             ) : (
@@ -343,7 +343,7 @@ export default function MapaPublico() {
                         onChange={(e) => setRecoverEmail(e.target.value)}
                         placeholder="tucorreo@ejemplo.com"
                         autoComplete="email"
-                        className="flex-1 min-w-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2 text-xs"
+                        className="flex-1 min-w-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2 text-base"
                       />
                       <button type="submit" disabled={recovering} className="rounded-lg bg-[#0B4079] hover:bg-[#08305c] disabled:opacity-50 text-white text-xs font-bold px-3 py-2">
                         {recovering ? '...' : 'Enviar'}
@@ -360,7 +360,7 @@ export default function MapaPublico() {
                 type="button"
                 onClick={() => setStep(Math.max(0, step - 1))}
                 disabled={step === 0}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 disabled:opacity-0"
+                className="inline-flex items-center gap-1 min-h-11 px-2 -ml-2 text-sm font-semibold text-slate-500 dark:text-slate-400 disabled:opacity-0"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Atrás
               </button>
@@ -385,7 +385,7 @@ export default function MapaPublico() {
               placeholder="Tu nombre (opcional)"
               aria-label="Tu nombre"
               autoComplete="given-name"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
             />
             <input
               type="email"
@@ -396,14 +396,14 @@ export default function MapaPublico() {
               placeholder="tucorreo@ejemplo.com"
               aria-label="Tu correo"
               autoComplete="email"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-white px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/30"
             />
             {/* Campo trampa: oculto para las personas */}
             <div className="hidden" aria-hidden="true">
               <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
             </div>
             <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#C89B3C]" />
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#C89B3C]" />
               <span>
                 Acepto que Juan Te Avisa me escriba a este correo sobre mi mapa y sobre la masterclass. Puedo pedir que dejen de escribirme cuando quiera.
                 Más información en la{' '}
@@ -417,7 +417,7 @@ export default function MapaPublico() {
               <p className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-lg px-3 py-2">{error}</p>
             )}
             <div className="flex items-center justify-between">
-              <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <button type="button" onClick={() => setStep(4)} className="inline-flex items-center gap-1 min-h-11 px-2 -ml-2 text-sm font-semibold text-slate-500 dark:text-slate-400">
                 <ArrowLeft className="w-3.5 h-3.5" /> Atrás
               </button>
               <button type="submit" disabled={sending} className={primaryBtn}>
