@@ -516,20 +516,17 @@ export default function CrmTab({
                   🎉 ¡Proceso USCIS iniciado!
                 </div>
                 <div className="space-y-1.5">
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-                    Siguiente paso: llena tu formulario <span className="font-bold">DS-160</span> para la cita en la embajada.
+                  <p className="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 rounded-lg p-1.5 leading-snug text-center">
+                    ⏳ Siguiente paso: espera tu <span className="font-bold">I-797</span> aprobado. Con él, llena tu <span className="font-bold">DS-160</span> para la cita en la embajada.
                   </p>
                   <a
                     href={DS160_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-[10px] font-bold py-1.5 rounded-lg"
+                    className="block w-full text-center border border-emerald-600 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-xs sm:text-[10px] font-bold py-1.5 rounded-lg"
                   >
                     Hacer mi DS-160 →
                   </a>
-                  <p className="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 rounded-lg p-1.5 leading-snug text-center">
-                    ⏳ Primero espera tu <span className="font-bold">I-797</span> aprobado y luego haz el DS-160.
-                  </p>
                   <p className="text-[11px] sm:text-[10px] text-slate-500 dark:text-slate-400 leading-snug text-center">
                     ¿No sabes cómo llenarlo?{' '}
                     <a href={DS160_VIDEO_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 dark:text-emerald-400 underline">

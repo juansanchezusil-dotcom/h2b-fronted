@@ -98,6 +98,8 @@ const HEADLINES: Record<StageId, string> = {
   interview: 'Estás en Entrevista: ya hay movimiento real en tu búsqueda. Prepárate para responder con calma.',
 }
 
+const ACCEPTED_HEADLINE = 'Tienes una oferta aceptada: revisa en Mi CRM los pasos que siguen (primero tu I-797 aprobado, luego el DS-160).'
+
 const ROUTES: Record<'A' | 'B' | 'C', { label: string; explanation: string }> = {
   A: {
     label: 'Experiencia directa',
@@ -217,8 +219,8 @@ export function buildMap(input: MapInput): H2BMapData {
     },
     prepared && input.applied30 < MAP_GOAL && applied > 0 && {
       id: 'goal',
-      title: `Te faltan ${MAP_GOAL - input.applied30} postulaciones para tu primera meta`,
-      desc: `Llevas ${input.applied30} de ${MAP_GOAL} postulaciones a empresas distintas.`,
+      title: `Te faltan ${MAP_GOAL - input.applied30} empresas para tu primer hito del Reto`,
+      desc: `En tu Reto de 30 días llevas ${input.applied30} de ${MAP_GOAL} empresas distintas.`,
       action: 'jobs',
       buttonLabel: 'Ver ofertas',
     },
@@ -291,7 +293,8 @@ export function buildMap(input: MapInput): H2BMapData {
   return {
     stages,
     currentStage,
-    headline: HEADLINES[currentStage],
+    // Con una oferta aceptada y sin entrevista pendiente, hablar de "Entrevista" confunde
+    headline: aceptadas > 0 && entrevistas === 0 ? ACCEPTED_HEADLINE : HEADLINES[currentStage],
     route,
     englishNote,
     nextSteps,

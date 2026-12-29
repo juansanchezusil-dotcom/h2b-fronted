@@ -185,7 +185,7 @@ export default function H2BMap({
 
   const stats = [
     { label: 'Guardadas', value: map.stats.guardadas },
-    { label: 'Postuladas', value: map.stats.postuladas },
+    { label: 'Postuladas en total', value: map.stats.postuladas },
     { label: 'En seguimiento', value: map.stats.seguimiento },
     { label: 'Entrevistas', value: map.stats.entrevistas },
   ]

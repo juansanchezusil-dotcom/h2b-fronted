@@ -1165,8 +1165,8 @@ const getNextAction = (): NextAction | null => {
   if (applicationsThisWeek < weeklyTarget) {
     return {
       icon: TrendingUp,
-      title: `Te faltan ${weeklyTarget - applicationsThisWeek} postulaciones para tu meta semanal`,
-      desc: `Llevas ${applicationsThisWeek} de ${weeklyTarget} esta semana. Más postulaciones activas significan más oportunidades de respuesta.`,
+      title: `Te faltan ${weeklyTarget - applicationsThisWeek} postulaciones esta semana`,
+      desc: `Llevas ${applicationsThisWeek} de ${weeklyTarget} en los últimos 7 días. Es tu ritmo semanal, aparte del Reto de 30 días.`,
       buttonLabel: 'Ver Ofertas',
       onClick: () => setActiveTab('jobs'),
     }

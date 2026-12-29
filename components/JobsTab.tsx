@@ -331,7 +331,7 @@ export default function JobsTab({
               className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               <div className="space-y-3">
-                <div className="flex justify-between items-start gap-2">
+                <div className="flex flex-wrap justify-between items-start gap-2">
                   <p className="text-xs font-bold text-blue-700 dark:text-blue-400 leading-snug">{job.employer_name || 'Empleador Registrado'}</p>
                   {(() => {
                     const source = sourceInfo(job.source)
