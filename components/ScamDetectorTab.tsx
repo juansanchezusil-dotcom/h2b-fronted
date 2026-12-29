@@ -247,7 +247,7 @@ export default function ScamDetectorTab() {
         </div>
       )}
 
-      <p className="text-[11px] text-slate-400 dark:text-slate-500 text-center">
+      <p className="text-xs text-slate-600 dark:text-slate-300 text-center">
         ¿Ya perdiste dinero o datos personales con una oferta falsa? Repórtalo directamente en{' '}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">
           travel.state.gov

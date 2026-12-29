@@ -337,7 +337,7 @@ export default function InterviewSimulatorTab({ userId, onOpenCvBuilder, savedOf
   if (stage === 'intro') {
     return (
       <div className="max-w-2xl mx-auto p-6 space-y-5">
-        <div className={`${card} space-y-4`}>
+        <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl">
               <Mic className="w-6 h-6" />

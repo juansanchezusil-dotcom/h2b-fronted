@@ -893,13 +893,13 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
                   type="button"
                   aria-pressed={startMode === mode}
                   onClick={() => setStartMode(mode)}
-                  className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold transition ${
+                  className={`flex items-center justify-center gap-2 rounded-xl border px-2 py-2.5 text-xs font-bold transition ${
                     startMode === mode
                       ? 'border-[#C89B3C] bg-amber-50 dark:bg-amber-500/10 text-[#08131F] dark:text-amber-300'
                       : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <Icon className="w-4 h-4" /> {label}
+                  <Icon className="w-4 h-4 shrink-0" /> {label}
                 </button>
               ))}
             </div>
