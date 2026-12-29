@@ -256,7 +256,7 @@ export default function EmployersTab({
                     <th className="p-4">Empresa Patrocinadora</th>
                     <th className="p-4">Temporada</th>
                     <th className="p-4">Ubicación</th>
-                    <th className="p-4">Consular Processed</th>
+                    <th className="p-4">Proceso consular</th>
                     <th className="p-4">Visas Aprobadas</th>
                     <th className="p-4 text-right">Acción</th>
                   </tr>
@@ -271,7 +271,7 @@ export default function EmployersTab({
                         </span>
                       </td>
                       <td className="p-4">{comp.worksite_states || comp.state || '-'}</td>
-                      <td className="p-4 font-semibold">{comp.consular_processed ?? 0}</td>
+                      <td className="p-4 font-semibold">{String(comp.consular_processed ?? '').toLowerCase() === 'yes' ? 'Sí' : String(comp.consular_processed ?? '').toLowerCase() === 'no' ? 'No' : comp.consular_processed ?? '-'}</td>
                       <td className="p-4 font-semibold">{comp.total_approved || 0} visas</td>
                       <td className="p-4 text-right">
                         <div className="flex items-center justify-end gap-2">
@@ -284,7 +284,7 @@ export default function EmployersTab({
                             Ver {comp.jobs.length === 1 ? 'su vacante' : `sus ${comp.jobs.length} vacantes`}
                           </button>
                         ) : (
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400 italic">Sin vacantes ahora</span>
+                          <span className="text-slate-400 dark:text-slate-500" title="Sin vacantes ahora"><span aria-hidden="true">—</span><span className="sr-only">Sin vacantes ahora</span></span>
                         )}
                         </div>
                       </td>

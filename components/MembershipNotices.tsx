@@ -71,8 +71,14 @@ export function NoticesView({ notices, renewUrl }: { notices: Notices; renewUrl?
         )}
         {/* Una sola cadena: con expresiones seguidas de texto en varias líneas el compilador se comía el espacio */}
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          {`El reto: perfil completo, CV hecho y ${COMMITMENT_GOAL} postulaciones a empresas distintas en ${COMMITMENT_DAYS} días. Tu primer hito son ${FIRST_MILESTONE}. Mira, encontrar patrocinador no es suerte, es sistema, y el sistema empieza por postular. No te prometo una entrevista ni una visa: esto mide tu avance. Cuenta cuando postulas desde la app o mueves una oferta fuera de “guardadas”.`}
+          {`Meta: ${COMMITMENT_GOAL} postulaciones a empresas distintas en ${COMMITMENT_DAYS} días. Primer hito: ${FIRST_MILESTONE}.`}
         </p>
+        <details className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <summary className="cursor-pointer font-semibold text-blue-700 dark:text-blue-400 py-1">Ver más sobre el Reto</summary>
+          <p className="mt-1">
+            {`El reto: perfil completo, CV hecho y ${COMMITMENT_GOAL} postulaciones. Mira, encontrar patrocinador no es suerte, es sistema, y el sistema empieza por postular. No te prometo una entrevista ni una visa: esto mide tu avance. Cuenta cuando postulas desde la app o mueves una oferta fuera de “guardadas”.`}
+          </p>
+        </details>
         {notices.postulaciones >= COMMITMENT_GOAL ? (
           <p role="status" className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             {`Llegaste a las ${COMMITMENT_GOAL} postulaciones. Esto lo hiciste tú, no yo. Te corresponde la insignia del Reto en la comunidad de Skool, y si quieres que te felicite en un post, avísame (es opcional). Ahora viene lo que casi nadie hace: tu seguimiento a los 7, 14 y 21 días.`}

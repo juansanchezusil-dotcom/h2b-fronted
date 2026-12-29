@@ -62,7 +62,7 @@ export default function AiToolsTab({
           </div>
           <button
             onClick={() => setShowEmailAssistant(true)}
-            className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors"
+            className="w-full bg-[#0B4079] hover:bg-[#08305c] text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors"
           >
             Abrir Redactor
           </button>
@@ -80,7 +80,7 @@ export default function AiToolsTab({
           </div>
           <button
             onClick={() => setShowInterviewSimulator(true)}
-            className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-2.5 rounded-xl transition-all"
+            className="w-full bg-[#0B4079] hover:bg-[#08305c] text-white font-bold text-xs py-2.5 rounded-xl transition-all"
           >
             Practicar Entrevista
           </button>
@@ -100,7 +100,7 @@ export default function AiToolsTab({
           </div>
           <button
             onClick={() => setShowScamDetector(true)}
-            className="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2.5 rounded-xl transition-all"
+            className="w-full bg-[#0B4079] hover:bg-[#08305c] text-white font-bold text-xs py-2.5 rounded-xl transition-all"
           >
             Abrir Detector
           </button>

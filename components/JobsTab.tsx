@@ -431,7 +431,7 @@ export default function JobsTab({
                     ? '✓ Ya está en tu CRM'
                     : '+ Guardar Oferta en Mi CRM'}
                 </button>
-                <p className="text-xs sm:text-[10px] font-mono text-slate-400 dark:text-slate-500 text-center">
+                <p className="text-xs sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 text-center">
                   {job.case_number || job.job_order_id || `ID: ${job.id || idx + 1}`}
                 </p>
               </div>

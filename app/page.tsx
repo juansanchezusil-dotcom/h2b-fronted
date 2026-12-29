@@ -1315,8 +1315,6 @@ return (
       {/* DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
-          <InstallAppBanner />
-          <PushPromptCard />
           <div className="bg-gradient-to-r from-[#091E3A] via-[#0F2B48] to-[#1A365D] rounded-2xl p-5 sm:p-6 md:p-8 text-white relative overflow-hidden shadow-md">
             <span className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full mb-3">
               📣 Ofertas oficiales del DOL, actualizadas a diario
@@ -1426,6 +1424,8 @@ return (
             </div>
           )}
 
+          <InstallAppBanner />
+          <PushPromptCard />
           {/* Avance del Compromiso de PRO y, si falta poco, aviso de vencimiento */}
           <MembershipNotices userId={onboardingUserId} />
 
