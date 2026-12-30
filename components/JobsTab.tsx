@@ -1,5 +1,6 @@
 'use client'
 
+import { puestoLegible } from '@/lib/texto'
 import type { Dispatch, SetStateAction } from 'react'
 import { Briefcase, Search, MapPin, Calendar, Users, SlidersHorizontal } from 'lucide-react'
 import EmptyState from '@/components/EmptyState'
@@ -345,7 +346,7 @@ export default function JobsTab({
                   })()}
                 </div>
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug">{job.title || 'Oferta de Trabajo'}</h3>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug">{puestoLegible(job.title) || 'Oferta de Trabajo'}</h3>
                   <CopyDutiesButton duties={jobDutiesOf(job)} />
                 </div>
 

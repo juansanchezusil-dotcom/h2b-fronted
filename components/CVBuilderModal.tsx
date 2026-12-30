@@ -1013,8 +1013,8 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
                 </details>
               )}
               {ready && (
-                <div className="flex items-center justify-between gap-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 px-3 py-2">
-                  <p className="text-xs text-emerald-800 dark:text-emerald-300">Ya tengo lo necesario. Puedes generar tu CV o seguir agregando detalle.</p>
+                <div className="flex flex-wrap items-center justify-end gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 px-3 py-2">
+                  <p className="w-full sm:w-auto sm:flex-1 text-xs text-emerald-800 dark:text-emerald-300">Ya tengo lo necesario. Puedes generar tu CV o seguir agregando detalle.</p>
                   <button
                     type="button"
                     onClick={() => handleGenerate()}

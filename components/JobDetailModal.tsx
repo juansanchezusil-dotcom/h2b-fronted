@@ -1,5 +1,6 @@
 'use client'
 
+import { puestoLegible } from '@/lib/texto'
 import { Plus, X, Check } from 'lucide-react'
 import SponsorHistory from '@/components/SponsorHistory'
 import { labelForStatus, experienceLabel, crmKey, type Job, type CRMItem, type ApplyFlowJob } from '@/lib/h2b'
@@ -43,18 +44,18 @@ export default function JobDetailModal({
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-4 pr-10 sm:pr-6">
           <div className="space-y-1">
             <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded">
-              Job Order ID: {selectedJob.case_number || selectedJob.job_order_id || selectedJob.id}
+              Número de oferta: {selectedJob.case_number || selectedJob.job_order_id || selectedJob.id}
             </span>
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">{selectedJob.title || selectedJob.job_title}</h2>
+            <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">{puestoLegible(selectedJob.title || selectedJob.job_title)}</h2>
             <p className="text-xs font-bold text-blue-700 dark:text-blue-400">{selectedJob.employer_name || selectedJob.emp_name}</p>
           </div>
 
           <div className="sm:text-right text-[11px] shrink-0 sm:pt-1 leading-tight">
             <p className="text-slate-600 dark:text-slate-300 font-medium">
-              <strong>Begin date:</strong> {selectedJob.begin_date || selectedJob.start_date || selectedJob.fecha_inicio || "N/A"}
+              <strong>Empieza:</strong> {selectedJob.begin_date || selectedJob.start_date || selectedJob.fecha_inicio || "N/A"}
             </p>
             <p className="text-slate-600 dark:text-slate-300 font-medium mt-0.5">
-              <strong>End date:</strong> {selectedJob.end_date || selectedJob.fecha_fin || "N/A"}
+              <strong>Termina:</strong> {selectedJob.end_date || selectedJob.fecha_fin || "N/A"}
             </p>
           </div>
         </div>
@@ -80,12 +81,12 @@ export default function JobDetailModal({
 
         {/* RECRUITMENT INFORMATION */}
         <div className="space-y-1 border-t border-slate-100 dark:border-slate-800 pt-3 text-left">
-          <h3 className="font-bold text-blue-900 dark:text-blue-300 text-xs">Recruitment Information</h3>
+          <h3 className="font-bold text-blue-900 dark:text-blue-300 text-xs">Cómo postular</h3>
           <p className="text-[11px] text-slate-700 dark:text-slate-300">
-            <strong>Telephone Number to Apply:</strong> {selectedJob.phone_to_apply || selectedJob.phone || selectedJob.recruitment_phone || "N/A"}
+            <strong>Teléfono para postular:</strong> {selectedJob.phone_to_apply || selectedJob.phone || selectedJob.recruitment_phone || "N/A"}
           </p>
           <p className="text-[11px] text-slate-700 dark:text-slate-300">
-            <strong>Email address to Apply:</strong>{" "}
+            <strong>Correo para postular:</strong>{" "}
             {(selectedJob.email || selectedJob.recruitment_email || selectedJob.email_to_apply || selectedJob.emp_email) ? (
               <a
                 href={mailtoHref(String(selectedJob.email || selectedJob.recruitment_email || selectedJob.email_to_apply || selectedJob.emp_email))}
@@ -101,12 +102,12 @@ export default function JobDetailModal({
 
         {/* JOB DESCRIPTION */}
         <div className="space-y-1 border-t border-slate-100 dark:border-slate-800 pt-3 text-left">
-          <h3 className="font-bold text-blue-900 dark:text-blue-300 text-xs">Job Description</h3>
+          <h3 className="font-bold text-blue-900 dark:text-blue-300 text-xs">Descripción del puesto</h3>
           <p className="text-[11px] text-slate-700 dark:text-slate-300">
-            <strong>Full Time:</strong> {(selectedJob.full_time !== undefined ? (selectedJob.full_time ? "Yes" : "No") : (selectedJob.jornada === 'Tiempo Completo' ? "Yes" : "No"))}
+            <strong>Tiempo completo:</strong> {(selectedJob.full_time !== undefined ? (selectedJob.full_time ? "Sí" : "No") : (selectedJob.jornada === 'Tiempo Completo' ? "Sí" : "No"))}
           </p>
           <p className="text-[11px] text-slate-700 dark:text-slate-300">
-            <strong>Number of Workers Requested:</strong> {selectedJob.workers_requested || selectedJob.workers_needed || selectedJob.vacantes || "N/A"}
+            <strong>Trabajadores que buscan:</strong> {selectedJob.workers_requested || selectedJob.workers_needed || selectedJob.vacantes || "N/A"}
           </p>
           {experienceLabel(selectedJob.min_experience_months) && (
             <p className="text-[11px] text-slate-700 dark:text-slate-300">
@@ -116,7 +117,7 @@ export default function JobDetailModal({
 
           <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/80 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700 mt-2">
             <div className="flex items-center justify-between gap-2">
-              <strong>Job Duties:</strong>
+              <strong>Funciones (en inglés, como las publicó la empresa):</strong>
               <CopyDutiesButton duties={jobDutiesOf(selectedJob)} label />
             </div>
             {/*

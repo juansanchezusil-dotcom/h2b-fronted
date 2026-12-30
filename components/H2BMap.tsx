@@ -1,5 +1,7 @@
 'use client'
 
+import { normalizarPais } from '@/lib/paises'
+import { puestoLegible } from '@/lib/texto'
 import { useEffect, useMemo, useState } from 'react'
 import {
   CheckCircle2,
@@ -179,7 +181,7 @@ export default function H2BMap({
   }
 
   const pct = Math.round((map.progress.done / map.progress.total) * 100)
-  const chips = [profile.targetRole, profile.industry, profile.country, profile.englishLevel && `Inglés ${profile.englishLevel.toLowerCase()}`].filter(
+  const chips = [puestoLegible(profile.targetRole), profile.industry, normalizarPais(profile.country) || profile.country, profile.englishLevel && `Inglés ${profile.englishLevel.toLowerCase()}`].filter(
     Boolean
   ) as string[]
 

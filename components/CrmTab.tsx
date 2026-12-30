@@ -1,5 +1,6 @@
 'use client'
 
+import { puestoLegible } from '@/lib/texto'
 import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, SetStateAction, ReactNode } from 'react'
 import { Briefcase, Send, CheckCircle2, Plus, Trash2, MoveRight, XCircle, CheckCircle, Mail } from 'lucide-react'
@@ -224,7 +225,7 @@ export default function CrmTab({
                       <Trash2 className="w-3 h-3" />
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{item.role}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{puestoLegible(item.role)}</p>
                 </div>
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
                   {editingNotesId === item.id ? (
@@ -293,7 +294,7 @@ export default function CrmTab({
                       <Trash2 className="w-3 h-3" />
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{item.role}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{puestoLegible(item.role)}</p>
                 </div>
                 <div className="bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 text-sky-800 dark:text-sky-300 text-xs sm:text-[9px] font-semibold px-2 py-1 rounded-lg">
                   ✅ Marcaste que ya postulaste
@@ -366,7 +367,7 @@ export default function CrmTab({
                   <div className="flex justify-between items-start">
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white text-xs leading-tight">{item.company}</h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{item.role}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{puestoLegible(item.role)}</p>
                     </div>
                     <button onClick={() => deleteCrmItem(item.id)} className="text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400"><Trash2 className="w-3 h-3" /></button>
                   </div>
@@ -431,7 +432,7 @@ export default function CrmTab({
                       <Trash2 className="w-3 h-3" />
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{item.role}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{puestoLegible(item.role)}</p>
                 </div>
                 <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-indigo-900 dark:text-indigo-300 text-xs sm:text-[9px] font-semibold px-2 py-1 rounded-lg text-center">
                   ⭐ En proceso de entrevista
@@ -511,7 +512,7 @@ export default function CrmTab({
                     <Trash2 className="w-3 h-3" />
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.role}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{puestoLegible(item.role)}</p>
                 <div className="bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs sm:text-[9px] font-bold p-1.5 rounded-lg text-center">
                   🎉 ¡Proceso USCIS iniciado!
                 </div>
@@ -565,7 +566,7 @@ export default function CrmTab({
                     <Trash2 className="w-3 h-3" />
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.role}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{puestoLegible(item.role)}</p>
                 <div className="bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300 text-xs sm:text-[9px] font-bold p-1.5 rounded-lg text-center">
                   {item.status === 'no_respondido' ? '⌛ Expirado (21 días sin respuesta)' : '❌ Postulación rechazada'}
                 </div>

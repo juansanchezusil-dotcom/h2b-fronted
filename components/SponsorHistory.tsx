@@ -117,7 +117,7 @@ export default function SponsorHistory({ sponsor, match, variant = 'compact' }: 
           </li>
         )}
       </ul>
-      <p className="text-xs sm:text-[10px] text-slate-400 dark:text-slate-500">
+      <p className="text-xs sm:text-[11px] text-slate-500 dark:text-slate-400">
         Registrada en USCIS como {sponsor.employer_name}. Datos públicos del H-2B Employer Data Hub.
       </p>
     </div>

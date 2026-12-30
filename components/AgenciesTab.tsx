@@ -17,6 +17,12 @@ interface AgenciesTabProps {
   setSelectedAgencyCountry: Dispatch<SetStateAction<string>>
 }
 
+// El DOL publica el país en inglés y en mayúsculas
+const PAIS_ES: Record<string, string> = {
+  MEXICO: 'México', JAMAICA: 'Jamaica', 'SOUTH AFRICA': 'Sudáfrica', MOLDOVA: 'Moldavia', 'EL SALVADOR': 'El Salvador',
+  US: 'Estados Unidos', GUATEMALA: 'Guatemala', HONDURAS: 'Honduras', NICARAGUA: 'Nicaragua',
+}
+
 export default function AgenciesTab({
   agencies,
   isLoading,
@@ -102,7 +108,7 @@ export default function AgenciesTab({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {agencies.map((agency, idx) => {
             const webLink = agency.website
-            const location = [agency.city, agency.country].filter(Boolean).join(', ')
+            const location = [agency.city, PAIS_ES[String(agency.country || '').toUpperCase()] || agency.country].filter(Boolean).join(', ')
             return (
               <div key={agency.id || idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-2">
                 <span className="bg-emerald-50 text-emerald-800 font-bold text-xs sm:text-[10px] px-2 py-0.5 rounded border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30 inline-block">
