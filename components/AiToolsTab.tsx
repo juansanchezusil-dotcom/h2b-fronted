@@ -1,10 +1,11 @@
 'use client'
 
-import { Sparkles, FileText, Mail, ShieldAlert } from 'lucide-react'
+import { Sparkles, FileText, Mail, ShieldAlert, ScrollText } from 'lucide-react'
 
 interface AiToolsTabProps {
   hasCv: boolean
   setShowCvBuilder: (open: boolean) => void
+  openCoverLetter: () => void
   setShowEmailAssistant: (open: boolean) => void
   setShowInterviewSimulator: (open: boolean) => void
   setShowScamDetector: (open: boolean) => void
@@ -13,6 +14,7 @@ interface AiToolsTabProps {
 export default function AiToolsTab({
   hasCv,
   setShowCvBuilder,
+  openCoverLetter,
   setShowEmailAssistant,
   setShowInterviewSimulator,
   setShowScamDetector,
@@ -44,6 +46,24 @@ export default function AiToolsTab({
             className="w-full bg-[#0B4079] hover:bg-[#08305c] text-white font-bold text-xs py-2.5 rounded-xl transition-all"
           >
             {hasCv ? 'Editar mi CV' : 'Generar mi CV con IA'}
+          </button>
+        </div>
+
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <ScrollText className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white text-sm">Carta de Presentación</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Cover letter en inglés para la empresa que elijas, con tu experiencia real.</p>
+            </div>
+          </div>
+          <button
+            onClick={openCoverLetter}
+            className="w-full bg-[#0B4079] hover:bg-[#08305c] text-white font-bold text-xs py-2.5 rounded-xl transition-all"
+          >
+            Crear mi carta
           </button>
         </div>
 

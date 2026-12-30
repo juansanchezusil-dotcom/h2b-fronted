@@ -26,6 +26,8 @@ interface CVBuilderModalProps {
   job?: JobTarget | null;
   // Ofertas guardadas en el CRM, para elegir la de la carta en vez de escribirla a mano
   savedOffers?: { company: string; role: string }[];
+  // Se abrió desde la tarjeta de la carta: va directo a la carta si ya hay un perfil guardado
+  letterOnly?: boolean;
 }
 
 interface JobTarget {
@@ -141,7 +143,7 @@ const inputClass =
 const errorClass =
   'text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-lg px-3 py-2';
 
-export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, slot: initialSlot = 'A', savedOffers = [] }: CVBuilderModalProps) {
+export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, slot: initialSlot = 'A', savedOffers = [], letterOnly = false }: CVBuilderModalProps) {
   // La ruta se puede cambiar con los botones Ruta A / Ruta B de la pantalla de inicio
   const [chosenSlot, setChosenSlot] = useState<CvSlot | null>(null);
   const slot: CvSlot = chosenSlot ?? initialSlot;
@@ -243,9 +245,14 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
       setTargetRole(seed.targetRole);
       setEnglishLevel(seed.englishLevel);
       const draft = slot === 'B' ? (cvB.cv_draft as Draft | undefined) : data?.cv_draft;
-      setSavedDraft(draft?.profile && Array.isArray(draft?.turns) ? draft : null);
+      const usable = draft?.profile && Array.isArray(draft?.turns) ? draft : null;
+      setSavedDraft(usable);
+      if (letterOnly && usable) {
+        setProfile(usable.profile);
+        setStage('letter');
+      }
     })();
-  }, [isOpen, userId, slot]);
+  }, [isOpen, userId, slot, letterOnly]);
 
   // Al cerrar, la próxima vez vuelve a la ruta con la que se abrió
   useEffect(() => {
@@ -787,6 +794,12 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Te hago unas preguntas sobre tu experiencia real y armo tu CV en inglés. Nada se inventa: solo usamos lo que tú nos cuentes.
             </p>
+
+            {letterOnly && !savedDraft && (
+              <p role="status" className="rounded-xl border border-[#C89B3C]/40 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-300">
+                Para escribir tu carta primero necesito conocer tu experiencia. Responde las preguntas y luego toca &quot;Solo la carta&quot;.
+              </p>
+            )}
 
             {job && (
               <div className="rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 space-y-2">

@@ -270,6 +270,8 @@ export default function Home() {
   const [hasCvB, setHasCvB] = useState(false)
   const [cvSlot, setCvSlot] = useState<CvSlot>('A')
   const [showCvBuilder, setShowCvBuilder] = useState(false)
+  // La ventana del CV abierta solo para la carta de presentación
+  const [cvLetterOnly, setCvLetterOnly] = useState(false)
   const openCvBuilder = (slot: CvSlot = 'A') => {
     setCvSlot(slot)
     setShowCvBuilder(true)
@@ -1609,6 +1611,7 @@ return (
         <AiToolsTab
           hasCv={hasCv}
           setShowCvBuilder={setShowCvBuilder}
+          openCoverLetter={() => { setCvLetterOnly(true); setShowCvBuilder(true) }}
           setShowEmailAssistant={setShowEmailAssistant}
           setShowInterviewSimulator={setShowInterviewSimulator}
           setShowScamDetector={setShowScamDetector}
@@ -1836,11 +1839,13 @@ return (
       userId={onboardingUserId}
       job={cvJob}
       slot={cvSlot}
+      letterOnly={cvLetterOnly}
       savedOffers={crmItems.map((i) => ({ company: i.company, role: i.role }))}
       onClose={() => {
         setShowCvBuilder(false)
         setCvJob(null)
         setCvSlot('A')
+        setCvLetterOnly(false)
       }}
       onSaved={() => refreshHasCv(onboardingUserId)}
     />
