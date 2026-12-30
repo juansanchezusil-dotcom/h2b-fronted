@@ -1,5 +1,6 @@
 'use client'
 
+import { splitWage } from '@/lib/h2b'
 import { puestoLegible } from '@/lib/texto'
 import { Plus, X, Check } from 'lucide-react'
 import SponsorHistory from '@/components/SponsorHistory'
@@ -68,7 +69,7 @@ export default function JobDetailModal({
           </div>
           <div>
             <span className="text-slate-500 dark:text-slate-400 block font-medium text-[11px]">Salario:</span>
-            <strong className="text-slate-800 dark:text-slate-100 font-bold">{selectedJob.wage || selectedJob.pay_rate || 'N/A'}</strong>
+            <strong className="text-slate-800 dark:text-slate-100 font-bold">{(() => { const w = splitWage(selectedJob.wage || selectedJob.pay_rate); return w ? [w.amount, w.unit].filter(Boolean).join(' / ') : 'N/A' })()}</strong>
           </div>
           <div>
             <span className="text-slate-500 dark:text-slate-400 block font-medium text-[11px]">Vacantes:</span>
