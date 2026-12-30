@@ -704,7 +704,10 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
               type="button"
               onClick={handleLetter}
               disabled={letterLoading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50"
+              className={`w-full flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-bold disabled:opacity-50 ${
+                // En la ventana de solo la carta es el botón principal; debajo del CV es secundario
+                withBorder ? 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800' : 'border-[#C89B3C] bg-[#C89B3C] text-[#08131F] hover:bg-[#b08833] shadow-md'
+              }`}
             >
               {letterLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
               {letterLoading ? 'Escribiendo tu carta...' : 'Crear mi carta de presentación'}
@@ -1139,7 +1142,7 @@ export default function CVBuilderModal({ isOpen, userId, onClose, onSaved, job, 
               <button
                 type="button"
                 onClick={onClose}
-                className="w-2/3 rounded-xl bg-[#C89B3C] py-3 text-sm font-bold text-[#08131F] shadow-md hover:bg-[#b08833] transition"
+                className="w-2/3 rounded-xl border border-slate-300 dark:border-slate-700 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
               >
                 Listo
               </button>
